@@ -1,0 +1,70 @@
+# translations.py
+
+LANGUAGES = {
+    "tr": {
+        "banner_title": "[ roottechx subdomain takeover scanner v5.0 - saas edition ]",
+        "warning_msg": "[!] yasal uyarı: bu araç sadece eğitim amaçlıdır. sadece kendi sistemlerinize veya yazılı izin aldığınız hedeflere uygulayın.",
+        "consent_prompt": "bu şartları kabul ediyor ve yasal sorumluluğu üstleniyor musunuz? (e/h)",
+        "invalid_consent": "geçersiz yanıt. lütfen 'e' veya 'h' girin.",
+        "cancelled": "işlem iptal edildi. sistem kapatılıyor...",
+        "target_prompt": "taranacak ana domain'i girin (örn: example.com)",
+        "empty_domain": "domain boş olamaz. tekrar deneyin.",
+        "invalid_domain": "geçersiz domain formatı!",
+        "target_validated": "hedef doğrulandı",
+        "scanning_msg": "crt.sh ve dns üzerinden {target} alt domainleri sorgulanıyor...",
+        "no_subdomains": "hiçbir alt domain bulunamadı veya bir hata oluştu.",
+        "subdomains_found": "[+] toplam {count} adet benzersiz alt domain bulundu.",
+        "start_scan_prompt": "taramayı başlatmak istiyor musunuz? (e/h)",
+        "scan_cancelled": "tarama iptal edildi.",
+        "scan_starting": "[*] tarama başlatılıyor...",
+        "risk_detected": "[!] risk tespit edildi",
+        "scan_completed": "tarama tamamlandı",
+        "total_vulns": "[+] toplam {count} adet potansiyel ele geçirme zafiyeti bulundu:",
+        "no_vulns": "[+] tebrikler! herhangi bir ele geçirme zafiyeti tespit edilmedi.",
+        "report_saved": "[*] profesyonel json raporu kaydedildi",
+        "session_ended": "oturum sonlandırıldı.",
+        "interrupted": "[!] kullanıcı tarafından zorla sonlandırıldı.",
+        "lang_prompt": "dil seçin / select language (tr/en)",
+        "invalid_lang": "geçersiz dil seçimi. lütfen 'tr' veya 'en' girin.",
+        "header_subdomain": "alt domain",
+        "header_service": "servis",
+        "header_method": "yöntem",
+        "crt_error": "[!] crt.sh sunucusuna ulaşılamadı veya geçersiz yanıt döndü.",
+        "json_error": "[!] crt.sh json formatında olmayan bir yanıt döndü."
+    },
+    "en": {
+        "banner_title": "[ roottechx subdomain takeover scanner v5.0 - saas edition ]",
+        "warning_msg": "[!] legal warning: this tool is for educational purposes only. use only on systems you own or have explicit written permission to test.",
+        "consent_prompt": "do you accept these terms and assume legal responsibility? (y/n)",
+        "invalid_consent": "invalid response. please enter 'y' or 'n'.",
+        "cancelled": "operation cancelled. shutting down...",
+        "target_prompt": "enter the main domain to scan (e.g., example.com)",
+        "empty_domain": "domain cannot be empty. try again.",
+        "invalid_domain": "invalid domain format!",
+        "target_validated": "target validated",
+        "scanning_msg": "querying {target} subdomains via crt.sh and dns...",
+        "no_subdomains": "no subdomains found or an error occurred.",
+        "subdomains_found": "[+] total {count} unique subdomains found.",
+        "start_scan_prompt": "do you want to start the scan? (y/n)",
+        "scan_cancelled": "scan cancelled.",
+        "scan_starting": "[*] scan starting...",
+        "risk_detected": "[!] risk detected",
+        "scan_completed": "scan completed",
+        "total_vulns": "[+] total {count} potential takeover vulnerabilities found:",
+        "no_vulns": "[+] congratulations! no takeover vulnerabilities detected.",
+        "report_saved": "[*] professional json report saved",
+        "session_ended": "session ended.",
+        "interrupted": "[!] force terminated by user.",
+        "lang_prompt": "select language / dil seçin (tr/en)",
+        "invalid_lang": "invalid language selection. please enter 'tr' or 'en'.",
+        "header_subdomain": "subdomain",
+        "header_service": "service",
+        "header_method": "method",
+        "crt_error": "[!] could not reach crt.sh server or invalid response received.",
+        "json_error": "[!] crt.sh returned a non-json response."
+    }
+}
+
+def get_text(lang: str, key: str) -> str:
+    """Belirtilen dil ve anahtar için metni döndürür."""
+    return LANGUAGES.get(lang, LANGUAGES["en"]).get(key, key)
